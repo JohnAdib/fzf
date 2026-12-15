@@ -590,7 +590,8 @@ try
     elseif type == 3
       let temps.input = s:fzf_tempname()
       call s:writefile(source, temps.input)
-      let prefix = (s:is_win ? 'type ' : 'command cat ').fzf#shellescape(temps.input).'|'
+      let input = s:is_win ? tr(temps.input, '/', '\') : temps.input
+      let prefix = (s:is_win ? 'type ' : 'command cat ').fzf#shellescape(input).'|'
     else
       throw 'Invalid source type'
     endif
